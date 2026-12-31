@@ -252,3 +252,166 @@ body {
     padding: 45px 5%;
   }
 }
+/* Dedicated Job Details Page */
+
+.job-details-page {
+  display: block;
+  width: 90%;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.job-details-page h1 {
+  color: #20243a;
+  font-size: 32px;
+  margin: 25px 0 15px;
+}
+
+.job-details-page h3 {
+  color: #5546e8;
+  margin: 20px 0;
+}
+
+.job-details-page p {
+  color: #555555;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.back-btn {
+  background: #eeeeff;
+  color: #5546e8;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.apply-btn {
+  background: #5546e8;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+/* Authentication Pages */
+
+.auth-page {
+  max-width: 480px;
+  margin: 70px auto;
+  padding: 40px;
+  text-align: center;
+}
+
+.auth-page h1 {
+  font-size: 30px;
+  margin: 0 0 30px;
+  color: #20243a;
+}
+
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.auth-page form input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5d5e0;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+  color: #20243a;
+}
+
+.auth-page form input:focus {
+  border-color: #5546e8;
+  box-shadow: 0 0 0 3px rgba(85, 70, 232, 0.1);
+}
+
+.auth-page form button {
+  width: 100%;
+  padding: 14px;
+  background: #5546e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-page form button:hover {
+  background: #4032c5;
+}
+
+.auth-page > p {
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.auth-page > p button {
+  margin-left: 8px;
+  padding: 7px 12px;
+  background: #eeeeff;
+  color: #5546e8;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Navbar Buttons */
+
+.nav-links button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-links button:hover {
+  color: #5546e8;
+}
+
+.nav-links .register-btn {
+  background: #5546e8;
+  color: white;
+}
+
+.nav-links .register-btn:hover {
+  background: #4032c5;
+}
+
+/* Mobile Authentication */
+
+@media (max-width: 600px) {
+  .auth-page {
+    width: 92%;
+    margin: 35px auto;
+    padding: 25px 20px;
+  }
+
+  .auth-page h1 {
+    font-size: 25px;
+  }
+}
