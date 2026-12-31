@@ -1,4 +1,4 @@
-
+import { GoogleLogin } from "@react-oauth/google";
 import "./App.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -75,7 +75,40 @@ function App() {
       );
     }
   };
+const handleGoogleSuccess = async (credentialResponse) => {
+  try {
+    setMessage("Signing in with Google...");
 
+    const response = await fetch(
+      "http://localhost:5000/api/auth/google",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          credential: credentialResponse.credential
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Google login failed");
+    }
+
+    sessionStorage.setItem("token", data.token);
+    sessionStorage.setItem("user", JSON.stringify(data.user));
+
+    setUser(data.user);
+    setMessage("");
+    setCurrentPage("home");
+
+  } catch (error) {
+    setMessage(error.message || "Google login failed");
+  }
+};
   // Logout
   const handleLogout = () => {
     sessionStorage.removeItem("token");
@@ -135,54 +168,94 @@ function App() {
   );
 
   // Login and Register pages
-  if (currentPage === "login" || currentPage === "register") {
-    return (
-      <div className="app">
-        <Navbar />
 
-        <section className="job-details-page">
+if (currentPage === "login" || currentPage === "register") {
+  return (
+    <div className="app auth-layout">
+      <Navbar />
+
+      <main className="auth-container">
+        <section className="auth-card">
+
+          <div className="auth-logo">H</div>
+
           <h1>
             {currentPage === "login"
-              ? "Login to HireHub"
-              : "Create Your Account"}
+              ? "Welcome Back!"
+              : "Create Account"}
           </h1>
 
+          <p className="auth-subtitle">
+            {currentPage === "login"
+              ? "Sign in to discover your next career opportunity."
+              : "Join HireHub and find your dream job."}
+          </p>
+
           <form onSubmit={handleAuth}>
+
             {currentPage === "register" && (
-              <input
-                type="text"
-                placeholder="Full Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
+              <div className="auth-field">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
             )}
 
-            <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+            <div className="auth-field">
+              <label>Email Address</label>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-            <input
-              type="password"
-              placeholder="Password (minimum 8 characters)"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={8}
-              required
-            />
+            <div className="auth-field">
+              <label>Password</label>
+              <input
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={8}
+                required
+              />
+            </div>
 
-            <button type="submit">
-              {currentPage === "login" ? "Login" : "Register"}
+            <button className="auth-submit" type="submit">
+              {currentPage === "login" ? "Login" : "Create Account"}
             </button>
+
           </form>
+{currentPage === "login" && (
+  <div className="google-login">
+    <p className="google-divider">OR CONTINUE WITH</p>
 
-          {message && <p>{message}</p>}
+    <GoogleLogin
+      onSuccess={handleGoogleSuccess}
+      onError={() => {
+        setMessage("Google login was unsuccessful. Please try again.");
+      }}
+      theme="outline"
+      size="large"
+      text="continue_with"
+      shape="rectangular"
+      width="320"
+    />
+  </div>
+)}
+          {message && (
+            <p className="auth-message">{message}</p>
+          )}
 
-          <p>
+          <p className="auth-switch">
             {currentPage === "login"
               ? "Don't have an account?"
               : "Already have an account?"}
@@ -198,14 +271,17 @@ function App() {
               {currentPage === "login" ? "Register" : "Login"}
             </button>
           </p>
-        </section>
 
-        <footer className="footer">
-          <p>© 2026 HireHub. All rights reserved.</p>
-        </footer>
-      </div>
-    );
-  }
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p>© 2027 HireHub. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
 
   // Job details page
   if (selectedJob) {
