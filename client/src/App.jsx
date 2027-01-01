@@ -7,11 +7,32 @@ function App() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedJob, setSelectedJob] = useState(null);
+  const [search, setSearch] = useState("React Developer");
+  const [country, setCountry] = useState("India");
+  const [jobType, setJobType] = useState("All");
 
   const [currentPage, setCurrentPage] = useState("home");
   const [user, setUser] = useState(
-    JSON.parse(sessionStorage.getItem("user") || "null")
-  );
+  JSON.parse(sessionStorage.getItem("user") || "null")
+);
+
+const filteredJobs = jobs.filter((job) => {
+  const matchesSearch = job.title
+    ?.toLowerCase()
+    .includes(search.toLowerCase());
+
+  const matchesCountry =
+    country === "All" ||
+    job.location?.toLowerCase().includes(country.toLowerCase());
+
+  const matchesJobType =
+    jobType === "All" ||
+    job.jobType?.toLowerCase() === jobType.toLowerCase();
+
+  return matchesSearch && matchesCountry && matchesJobType;
+});
+  
+  
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -337,9 +358,36 @@ if (currentPage === "login" || currentPage === "register") {
         </p>
 
         <div className="search-box">
-          <input type="text" placeholder="Job title or keyword" />
-          <button>Search Jobs</button>
-        </div>
+  <input
+    type="text"
+    placeholder="Job title or keyword"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+
+  <button onClick={() => setCurrentPage("home")}>
+    Search Jobs
+  </button>
+  <select
+  value={country}
+  onChange={(e) => setCountry(e.target.value)}
+>
+  <option value="All">All Countries</option>
+  <option value="India">India</option>
+  <option value="United States">United States</option>
+  <option value="United Kingdom">United Kingdom</option>
+</select>
+
+<select
+  value={jobType}
+  onChange={(e) => setJobType(e.target.value)}
+>
+  <option value="All">All Job Types</option>
+  <option value="Full-time">Full-time</option>
+  <option value="Internship">Internship</option>
+  <option value="Remote">Remote</option>
+</select>
+</div>
       </section>
 
       <section className="job-details-page auth-page">
@@ -350,11 +398,21 @@ if (currentPage === "login" || currentPage === "register") {
 
         {loading ? (
           <p>Loading jobs...</p>
-        ) : jobs.length === 0 ? (
-          <p>No jobs available right now.</p>
-        ) : (
+       ) : filteredJobs.length === 0 ? (
+  <div className="no-jobs">
+    <h3>No jobs found!</h3>
+    <p>Try another keyword or change your filters.</p>
+    <button onClick={() => {
+      setSearch("");
+      setCountry("All");
+      setJobType("All");
+    }}>
+      Clear Filters
+    </button>
+  </div>
+) : (
           <div className="job-cards">
-            {jobs.map((job) => (
+            {filteredJobs.map((job) => (
               <div className="job-card" key={job._id}>
                 <h3>{job.title}</h3>
                 <p>{job.company}</p>

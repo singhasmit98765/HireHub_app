@@ -1,15 +1,31 @@
-# HireHub – MERN Job Portal
+# HireHub 🚀
 
-A full-stack job portal built using the MERN stack (MongoDB, Express.js, React.js, and Node.js), designed to help job seekers discover career opportunities.
+### Your Career. Your Opportunities.
 
-## 🚀 Features
+A MERN stack-based job portal connecting students, freshers,
+graduates and employers with career opportunities.
 
-- **User Authentication:** Register and log in using email and password.
-- **Google Authentication:** Sign in using your Google account.
+## ✨ Key Features
+
+- **User Authentication:** Secure registration and login.
+- **Google Login:** Sign in using a Google account.
 - **Job Listings:** Browse available job opportunities.
-- **Job Details:** View detailed information about individual job openings.
-- **Responsive UI:** Clean and user-friendly interface.
-- **MongoDB Integration:** Store user and job information in MongoDB.
+- **Job Details:** View information about individual job openings.
+- **MongoDB Database:** Store and manage user and job information.
+- **Responsive Interface:** Access HireHub through a user-friendly interface.
+
+## 🎯 Our Vision
+
+HireHub aims to make job searching easier for students and freshers by connecting them with relevant career opportunities.
+
+## 🚀 Upcoming Features
+
+- Real job listings from India and worldwide.
+- Personalised user dashboard.
+- Save jobs and track applications.
+- Job eligibility checker.
+- Resume-to-job matching.
+- Recruiter dashboard.
 
 ## 🛠️ Tech Stack
 
@@ -112,15 +128,6 @@ http://localhost:5173
 
 Never upload your `.env` files, database credentials, JWT secrets, or private keys to GitHub.
 
-## 🔮 Upcoming Features
-
-- Personalized user dashboard
-- Job application system
-- Application status tracking
-- Advanced job search and filters
-- Save and bookmark jobs
-- Recruiter and admin dashboard
-- Resume upload and profile management
 
 ## 👨‍💻 Developer
 

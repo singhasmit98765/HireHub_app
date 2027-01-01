@@ -16,6 +16,15 @@ const jobSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    country: {
+    type: String,
+    default: "India"
+},
+
+jobType: {
+    type: String,
+    default: "Full-time"
+},
 
     salary: {
         type: String
